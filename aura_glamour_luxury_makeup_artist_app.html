@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aura & Glamour | Luxury Bridal & Editorial Makeup Artistry</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FBF9F6',
+                        champagne: '#F4ECE1',
+                        champagneDark: '#E6D6C3',
+                        rosegold: '#C88A7E',
+                        rosegoldDark: '#A8695D',
+                        espresso: '#231D1A',
+                        espressoLight: '#4A3F3A',
+                        mutedTaupe: '#8C7D75'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(35, 29, 26, 0.08)',
+                        'card': '0 4px 20px -2px rgba(35, 29, 26, 0.05)',
+                        'nav': '0 -4px 25px rgba(35, 29, 26, 0.06)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar hiding for smooth mobile carousel feel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Smooth tab transitions */
+        .tab-view {
+            animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Material 3 Pill Active Indicator transition */
+        .nav-pill {
+            transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        /* Before/After Slider Styling */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+        }
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: #FBF9F6;
+            box-shadow: 0 0 10px rgba(0,0,0,0.4);
+            cursor: ew-resize;
+            transform: translateX(-50%);
+        }
+        .ba-knob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            background: #FBF9F6;
+            color: #231D1A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            border: 2px solid #C88A7E;
+        }
+
+        /* Custom subtle Android Ripple simulation */
+        .m3-btn:active {
+            transform: scale(0.97);
+            transition: transform 0.1s ease;
+        }
+    </style>
+</head>
+<body class="bg-[#EAE3DA] text-espresso font-sans antialiased selection:bg-rosegold/20">
+
+    <!-- Desktop Outer Wrapper to simulate sleek Android Flagship App Shell on larger screens -->
+    <div class="min-h-screen w-full flex justify-center items-center sm:py-4 md:py-6">
+        
+        <!-- Mobile App Container -->
+        <div id="app-shell" class="relative w-full max-w-[440px] h-[100dvh] sm:h-[860px] bg-alabaster sm:rounded-[38px] sm:border-[8px] sm:border-espresso shadow-2xl flex flex-col overflow-hidden">
+            
+            <!-- Android Status Bar Simulation (Visible on desktop preview for authentic mobile feel) -->
+            <div class="hidden sm:flex items-center justify-between px-6 pt-2.5 pb-1 bg-alabaster text-[11px] font-semibold text-espresso/80 select-none z-30">
+                <span>10:08</span>
+                <div class="w-20 h-4 bg-espresso rounded-full mx-auto"></div>
+                <div class="flex items-center gap-1.5">
+                    <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                    <i data-lucide="battery-full" class="w-4 h-4"></i>
+                </div>
+            </div>
+
+            <!-- Top App Bar (Material 3 Top Bar) -->
+            <header class="sticky top-0 z-20 bg-alabaster/90 backdrop-blur-md px-5 py-3 flex items-center justify-between border-b border-champagneDark/50">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-espresso flex items-center justify-center text-champagne font-serif text-xl font-bold shadow-sm">
+                        A
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-xl font-bold leading-none tracking-tight text-espresso">Aura & Glamour</h1>
+                        <p class="text-[10px] uppercase tracking-[0.18em] text-rosegoldDark font-semibold mt-0.5">Atelier by Aria Vance</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="switchTab('book')" class="m3-btn relative p-2.5 rounded-full bg-champagne hover:bg-champagneDark/70 text-espresso transition-colors" aria-label="Booking Bag">
+                        <i data-lucide="calendar-heart" class="w-5 h-5 text-rosegoldDark"></i>
+                        <span id="cart-badge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-rosegoldDark text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Scrollable Viewport -->
+            <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+                
+                <!-- ==================== TAB 1: HOME ==================== -->
+                <section id="tab-home" class="tab-view space-y-6 pb-6">
+                    
+                    <!-- Hero Section -->
+                    <div class="px-4 pt-3">
+                        <div class="relative rounded-3xl overflow-hidden bg-espresso text-alabaster shadow-soft">
+                            <!-- Hero Editorial Background Image with Fallback -->
+                            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=85" 
+                                 onerror="this.src='https://placehold.co/800x950/231D1A/F4ECE1?text=Aura+%26+Glamour'"
+                                 alt="Lead Makeup Artist Aria Vance Bridal Editorial" 
+                                 class="w-full h-[380px] object-cover object-center opacity-80">
+                            
+                            <!-- Gradient Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-transparent"></div>
+                            
+                            <!-- Top Verified Badge -->
+                            <div class="absolute top-4 left-4 right-4 flex justify-between items-center">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-alabaster/95 backdrop-blur-md text-espresso text-xs font-semibold shadow-sm">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-rosegoldDark"></i>
+                                    Celebrity & Bridal Specialist
+                                </span>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-espresso/80 backdrop-blur-md border border-champagne/20 text-champagne text-xs font-semibold">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                    4.98 <span class="text-champagne/70 font-normal">(240+)</span>
+                                </span>
+                            </div>
+
+                            <!-- Hero Bottom Content -->
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <p class="text-xs uppercase tracking-[0.2em] text-rosegold font-semibold mb-1.5">Bespoke Skin-First Artistry</p>
+                                <h2 class="font-serif text-3xl sm:text-[34px] font-bold leading-[1.1] text-alabaster mb-2">
+                                    Luminous Beauty, Tailored to Your Aura.
+                                </h2>
+                                <p class="text-xs text-champagne/85 leading-relaxed mb-4 line-clamp-2">
+                                    Elevated bridal radiance, glass-skin editorial finishes, and timeless red-carpet glamour using luxury couture formulations.
+                                </p>
+                                <div class="flex items-center gap-2.5">
+                                    <button onclick="startConsultationBooking()" class="m3-btn flex-1 bg-rosegold hover:bg-rosegoldDark text-white font-semibold text-sm py-3.5 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all">
+                                        <span>Book Consultation</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="switchTab('portfolio')" class="m3-btn bg-alabaster/15 hover:bg-alabaster/25 backdrop-blur-md border border-alabaster/25 text-alabaster font-medium text-sm py-3.5 px-4 rounded-2xl transition-all">
+                                        Lookbook
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Looks Horizontal Carousel -->
+                    <div class="space-y-3">
+                        <div class="px-5 flex items-end justify-between">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.16em] text-rosegoldDark font-semibold">Signature Aesthetic</p>
+                                <h3 class="font-serif text-2xl font-bold text-espresso">Featured Looks</h3>
+                            </div>
+                            <button onclick="switchTab('portfolio')" class="text-xs font-semibold text-rosegoldDark flex items-center gap-1 hover:underline">
+                                View All <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <div id="featured-carousel" class="flex gap-3.5 overflow-x-auto no-scrollbar px-5 pb-1">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Special Bridal & Event Package Spotlight Banner -->
+                    <div class="px-5">
+                        <div class="relative rounded-3xl bg-gradient-to-br from-champagne via-[#EFE2D2] to-champagneDark/80 p-5 border border-rosegold/25 shadow-card overflow-hidden">
+                            <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-rosegold/15 blur-xl"></div>
+                            <div class="flex items-start justify-between gap-3 relative z-10">
+                                <div class="space-y-1.5">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-espresso text-champagne text-[10px] font-bold uppercase tracking-wider">
+                                        2026 Bridal Couture
+                                    </span>
+                                    <h3 class="font-serif text-2xl font-bold text-espresso leading-tight">
+                                        The Royal Bridal Suite Experience
+                                    </h3>
+                                    <p class="text-xs text-espressoLight leading-relaxed">
+                                        Includes luxury skin prep facial, HD airbrush or couture luminous makeup, bespoke hairstyling, dupatta/veil setting & touch-up kit.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-3.5 border-t border-espresso/10 flex items-center justify-between relative z-10">
+                                <div>
+                                    <span class="text-[11px] text-mutedTaupe block">Complete Bridal Package</span>
+                                    <span class="font-serif text-xl font-bold text-espresso">$650</span>
+                                    <span class="text-xs text-mutedTaupe line-through ml-1">$780</span>
+                                </div>
+                                <button onclick="quickSelectService('srv-bridal-royal')" class="m3-btn bg-espresso text-alabaster hover:bg-espressoLight text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+                                    <span>Reserve Date</span>
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-rosegold"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Client Testimonials Strip -->
+                    <div class="space-y-3">
+                        <div class="px-5">
+                            <p class="text-[11px] uppercase tracking-[0.16em] text-rosegoldDark font-semibold">Kind Words</p>
+                            <h3 class="font-serif text-2xl font-bold text-espresso">Bride & Client Love</h3>
+                        </div>
+                        <div class="flex gap-3.5 overflow-x-auto no-scrollbar px-5">
+                            <div class="min-w-[275px] bg-white p-4 rounded-2xl border border-champagneDark/60 shadow-card">
+                                <div class="flex items-center gap-1 text-amber-500 mb-2">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                </div>
+                                <p class="text-xs text-espressoLight italic leading-relaxed mb-3">
+                                    "Aria made me look like the most radiant version of myself. My skin looked like literal silk for 14 hours straight through tears and dancing!"
+                                </p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-espresso">Meera Kapoor</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-champagne text-rosegoldDark font-medium">Bridal Glow</span>
+                                </div>
+                            </div>
+
+                            <div class="min-w-[275px] bg-white p-4 rounded-2xl border border-champagneDark/60 shadow-card">
+                                <div class="flex items-center gap-1 text-amber-500 mb-2">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                </div>
+                                <p class="text-xs text-espressoLight italic leading-relaxed mb-3">
+                                    "Hygiene, punctuality, and product kit were top-tier. Every luxury brand from Dior to Charlotte Tilbury. Worth every single penny."
+                                </p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-espresso">Sophia Laurent</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-champagne text-rosegoldDark font-medium">Red Carpet Glam</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive FAQ Accordion -->
+                    <div class="px-5 space-y-3">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-[0.16em] text-rosegoldDark font-semibold">Good To Know</p>
+                            <h3 class="font-serif text-2xl font-bold text-espresso">Frequently Asked</h3>
+                        </div>
+                        <div id="faq-list" class="space-y-2.5">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- ==================== TAB 2: PORTFOLIO / LOOKBOOK ==================== -->
+                <section id="tab-portfolio" class="tab-view hidden px-5 pt-4 pb-6 space-y-5">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-rosegoldDark font-semibold">Curated Artistry</p>
+                        <h2 class="font-serif text-3xl font-bold text-espresso">The Lookbook</h2>
+                        <p class="text-xs text-mutedTaupe mt-0.5">Tap any look to inspect product breakdown & skin prep notes.</p>
+                    </div>
+
+                    <!-- Interactive Before / After Transformation Spotlight -->
+                    <div class="bg-white rounded-3xl p-4 border border-champagneDark/70 shadow-card space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-rosegoldDark">Interactive Transformation</span>
+                                <h3 class="font-serif text-xl font-bold text-espresso">Glass-Skin Bridal Radiance</h3>
+                            </div>
+                            <span class="text-[11px] bg-champagne text-espresso px-2.5 py-1 rounded-full font-medium">Slide to Compare</span>
+                        </div>
+
+                        <!-- Before/After Slider Component -->
+                        <div id="ba-slider" class="ba-container w-full h-64 rounded-2xl shadow-inner bg-champagne">
+                            <!-- AFTER IMAGE (Full Base) -->
+                            <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=85" 
+                                 onerror="this.src='https://placehold.co/800x600/C88A7E/FFFFFF?text=After+Glam'"
+                                 alt="After Luxury Bridal Glam" 
+                                 class="w-full h-full object-cover object-center select-none pointer-events-none">
+                            <span class="absolute bottom-3 right-3 bg-espresso/80 backdrop-blur-sm text-alabaster text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">After Glam</span>
+
+                            <!-- BEFORE IMAGE (Clipped Overlay) -->
+                            <div id="ba-before-layer" class="ba-before">
+                                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=85" 
+                                     onerror="this.src='https://placehold.co/800x600/E6D6C3/231D1A?text=Bare+Skin'"
+                                     alt="Before Natural Bare Skin" 
+                                     style="filter: saturate(0.55) contrast(0.92) brightness(1.04) blur(0.4px);"
+                                     class="w-full h-full object-cover object-center max-w-none select-none pointer-events-none" id="ba-before-img">
+                                <span class="absolute bottom-3 left-3 bg-alabaster/90 backdrop-blur-sm text-espresso text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Bare Prep</span>
+                            </div>
+
+                            <!-- Drag Handle -->
+                            <div id="ba-handle" class="ba-handle">
+                                <div class="ba-knob">
+                                    <i data-lucide="move-horizontal" class="w-4 h-4 text-rosegoldDark"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter Chips (Material 3 Filter Chips) -->
+                    <div id="portfolio-filters" class="flex gap-2 overflow-x-auto no-scrollbar py-1">
+                        <button data-cat="All" class="filter-chip active px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-alabaster transition-all whitespace-nowrap">All Looks</button>
+                        <button data-cat="Bridal" class="filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-champagneDark transition-all whitespace-nowrap">Bridal</button>
+                        <button data-cat="Party/Glam" class="filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-champagneDark transition-all whitespace-nowrap">Party / Glam</button>
+                        <button data-cat="Editorial" class="filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-champagneDark transition-all whitespace-nowrap">Editorial</button>
+                        <button data-cat="Engagement" class="filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-champagneDark transition-all whitespace-nowrap">Engagement</button>
+                    </div>
+
+                    <!-- Filterable Portfolio Grid -->
+                    <div id="portfolio-grid" class="grid grid-cols-2 gap-3.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 3: SERVICES & PRICING ==================== -->
+                <section id="tab-services" class="tab-view hidden px-5 pt-4 pb-6 space-y-5">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-rosegoldDark font-semibold">Transparent Menu</p>
+                        <h2 class="font-serif text-3xl font-bold text-espresso">Services & Couture Packages</h2>
+                        <p class="text-xs text-mutedTaupe mt-0.5">All sessions include luxury skin prep, false lashes & custom touch-up kit.</p>
+                    </div>
+
+                    <!-- Service Category Tabs -->
+                    <div id="service-cat-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <button data-scat="All" class="scat-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rosegoldDark text-white whitespace-nowrap">All</button>
+                        <button data-scat="Bridal Packages" class="scat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-champagne text-espresso whitespace-nowrap">Bridal Packages</button>
+                        <button data-scat="Party & Event Makeup" class="scat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-champagne text-espresso whitespace-nowrap">Party & Event</button>
+                        <button data-scat="Hair Styling & Draping" class="scat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-champagne text-espresso whitespace-nowrap">Hair & Draping</button>
+                        <button data-scat="Trial Sessions" class="scat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-champagne text-espresso whitespace-nowrap">Trial Sessions</button>
+                    </div>
+
+                    <!-- Services Cards Container -->
+                    <div id="services-list" class="space-y-4">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Floating Proceed to Booking Bar if items selected -->
+                    <div id="services-sticky-cta" class="hidden sticky bottom-2 bg-espresso text-alabaster p-3.5 rounded-2xl shadow-xl flex items-center justify-between border border-champagne/20">
+                        <div>
+                            <p class="text-[11px] text-champagne/80"><span id="sel-count">0</span> service(s) selected</p>
+                            <p class="font-serif text-lg font-bold text-alabaster">Total: $<span id="sel-total">0</span></p>
+                        </div>
+                        <button onclick="switchTab('book')" class="m3-btn bg-rosegold hover:bg-rosegoldDark text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+                            <span>Continue to Book</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 4: BOOKING FLOW ==================== -->
+                <section id="tab-book" class="tab-view hidden px-5 pt-4 pb-8 space-y-5">
+                    
+                    <!-- Booking Form View -->
+                    <div id="booking-form-container" class="space-y-5">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-[0.16em] text-rosegoldDark font-semibold">Reserve Your Session</p>
+                            <h2 class="font-serif text-3xl font-bold text-espresso">Book Appointment</h2>
+                        </div>
+
+                        <!-- Step 1: Selected Services -->
+                        <div class="bg-white p-4 rounded-3xl border border-champagneDark/70 shadow-card space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-1.5">
+                                    <span class="w-5 h-5 rounded-full bg-champagne text-rosegoldDark text-[11px] flex items-center justify-center font-bold">1</span>
+                                    Selected Services
+                                </span>
+                                <button onclick="switchTab('services')" class="text-xs font-semibold text-rosegoldDark hover:underline">+ Add / Edit</button>
+                            </div>
+
+                            <div id="booking-selected-services" class="space-y-2">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Date & Time Slot -->
+                        <div class="bg-white p-4 rounded-3xl border border-champagneDark/70 shadow-card space-y-3.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-champagne text-rosegoldDark text-[11px] flex items-center justify-center font-bold">2</span>
+                                Event Date & Time
+                            </span>
+
+                            <div>
+                                <label class="block text-[11px] font-semibold text-mutedTaupe mb-1">Select Date</label>
+                                <input type="date" id="book-date" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-champagneDark text-sm font-medium text-espresso focus:outline-none focus:border-rosegoldDark">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-semibold text-mutedTaupe mb-1.5">Available Time Slots</label>
+                                <div id="time-slots" class="grid grid-cols-3 gap-2">
+                                    <button type="button" data-time="06:00 AM" class="time-btn py-2 px-2 rounded-xl border border-champagneDark text-xs font-semibold text-espresso bg-alabaster hover:border-rosegold">06:00 AM</button>
+                                    <button type="button" data-time="09:30 AM" class="time-btn active py-2 px-2 rounded-xl border border-espresso text-xs font-semibold text-alabaster bg-espresso">09:30 AM</button>
+                                    <button type="button" data-time="01:00 PM" class="time-btn py-2 px-2 rounded-xl border border-champagneDark text-xs font-semibold text-espresso bg-alabaster hover:border-rosegold">01:00 PM</button>
+                                    <button type="button" data-time="04:00 PM" class="time-btn py-2 px-2 rounded-xl border border-champagneDark text-xs font-semibold text-espresso bg-alabaster hover:border-rosegold">04:00 PM</button>
+                                    <button type="button" data-time="06:30 PM" class="time-btn py-2 px-2 rounded-xl border border-champagneDark text-xs font-semibold text-espresso bg-alabaster hover:border-rosegold">06:30 PM</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Location Type -->
+                        <div class="bg-white p-4 rounded-3xl border border-champagneDark/70 shadow-card space-y-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-champagne text-rosegoldDark text-[11px] flex items-center justify-center font-bold">3</span>
+                                Location Preference
+                            </span>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" id="loc-studio" onclick="setLocationType('studio')" class="loc-btn active p-3 rounded-2xl border-2 border-espresso bg-champagne/40 text-left transition-all">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <i data-lucide="sparkles" class="w-4 h-4 text-rosegoldDark"></i>
+                                        <span class="text-[10px] font-bold text-espresso bg-white px-2 py-0.5 rounded-full">Included</span>
+                                    </div>
+                                    <p class="text-xs font-bold text-espresso">Atelier Studio</p>
+                                    <p class="text-[10px] text-mutedTaupe mt-0.5">Beverly Hills Flagship</p>
+                                </button>
+
+                                <button type="button" id="loc-venue" onclick="setLocationType('venue')" class="loc-btn p-3 rounded-2xl border border-champagneDark bg-alabaster text-left transition-all">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-rosegoldDark"></i>
+                                        <span class="text-[10px] font-bold text-rosegoldDark bg-champagne px-2 py-0.5 rounded-full">+$75</span>
+                                    </div>
+                                    <p class="text-xs font-bold text-espresso">On-Location / Venue</p>
+                                    <p class="text-[10px] text-mutedTaupe mt-0.5">Hotel or Bridal Suite</p>
+                                </button>
+                            </div>
+
+                            <div id="venue-address-box" class="hidden pt-1">
+                                <input type="text" id="book-address" placeholder="Enter hotel, venue name, or suite address..." class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-champagneDark text-xs text-espresso focus:outline-none focus:border-rosegoldDark">
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Client Details & Skin Notes -->
+                        <div class="bg-white p-4 rounded-3xl border border-champagneDark/70 shadow-card space-y-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-champagne text-rosegoldDark text-[11px] flex items-center justify-center font-bold">4</span>
+                                Client Details & Skin Profile
+                            </span>
+
+                            <div class="space-y-2.5">
+                                <input type="text" id="book-name" placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-champagneDark text-xs font-medium text-espresso focus:outline-none focus:border-rosegoldDark">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="tel" id="book-phone" placeholder="Phone Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-champagneDark text-xs font-medium text-espresso focus:outline-none focus:border-rosegoldDark">
+                                    <select id="book-skin" class="w-full px-3 py-2.5 rounded-xl bg-alabaster border border-champagneDark text-xs font-medium text-espresso focus:outline-none focus:border-rosegoldDark">
+                                        <option value="Combination Skin">Combination Skin</option>
+                                        <option value="Dry / Dehydrated">Dry / Dehydrated</option>
+                                        <option value="Oily / Textured">Oily / Textured</option>
+                                        <option value="Sensitive / Rosacea">Sensitive / Rosacea</option>
+                                        <option value="Normal / Balanced">Normal / Balanced</option>
+                                    </select>
+                                </div>
+                                <textarea id="book-notes" rows="2" placeholder="Outfit color, allergies, or desired finish notes..." class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-champagneDark text-xs text-espresso focus:outline-none focus:border-rosegoldDark"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Instant Price Breakdown Card -->
+                        <div class="bg-champagne/70 p-4 rounded-3xl border border-rosegold/30 space-y-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-espresso">Price Breakdown</h4>
+                            <div class="flex justify-between text-xs text-espressoLight">
+                                <span>Services Subtotal</span>
+                                <span id="summary-subtotal">$0</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-espressoLight">
+                                <span>Travel / On-Location Fee</span>
+                                <span id="summary-travel">$0</span>
+                            </div>
+                            <div class="pt-2 border-t border-espresso/15 flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-bold text-espresso block">Estimated Total</span>
+                                    <span class="text-[10px] text-mutedTaupe">25% retainer due upon confirmation</span>
+                                </div>
+                                <span id="summary-total" class="font-serif text-2xl font-bold text-espresso">$0</span>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Booking CTA -->
+                        <button onclick="confirmBooking()" class="m3-btn w-full bg-espresso hover:bg-espressoLight text-alabaster font-semibold text-sm py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-rosegold"></i>
+                            <span>Confirm Appointment Request</span>
+                        </button>
+                    </div>
+
+                    <!-- Booking Confirmation Success View -->
+                    <div id="booking-confirmation-view" class="hidden space-y-5 pt-2">
+                        <div class="bg-white rounded-3xl p-6 border border-rosegold/30 shadow-soft text-center space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-champagne mx-auto flex items-center justify-center text-rosegoldDark">
+                                <i data-lucide="sparkles" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wider mb-2">
+                                    Request Confirmed
+                                </span>
+                                <h3 class="font-serif text-3xl font-bold text-espresso">You're On The Calendar!</h3>
+                                <p class="text-xs text-mutedTaupe mt-1">Aria Vance's concierge has reserved your slot and sent prep instructions.</p>
+                            </div>
+
+                            <div class="bg-alabaster rounded-2xl p-4 border border-champagneDark text-left space-y-2.5">
+                                <div class="flex justify-between items-center pb-2 border-b border-champagneDark">
+                                    <span class="text-[11px] text-mutedTaupe uppercase tracking-wider">Reference ID</span>
+                                    <span id="conf-ref-id" class="font-mono text-xs font-bold text-rosegoldDark bg-champagne px-2.5 py-1 rounded-lg">#AG-8842</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-mutedTaupe">Client</span>
+                                    <span id="conf-client" class="font-semibold text-espresso">-</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-mutedTaupe">Date & Time</span>
+                                    <span id="conf-datetime" class="font-semibold text-espresso">-</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-mutedTaupe">Location</span>
+                                    <span id="conf-location" class="font-semibold text-espresso">-</span>
+                                </div>
+                                <div class="flex justify-between text-xs pt-1 border-t border-champagneDark">
+                                    <span class="text-mutedTaupe">Total Estimate</span>
+                                    <span id="conf-total" class="font-serif text-base font-bold text-espresso">$0</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2.5 pt-2">
+                                <button onclick="resetBookingForm()" class="m3-btn flex-1 py-3 rounded-xl border border-champagneDark text-xs font-semibold text-espresso hover:bg-champagne/40">
+                                    Book Another
+                                </button>
+                                <button onclick="switchTab('profile')" class="m3-btn flex-1 py-3 rounded-xl bg-espresso text-alabaster text-xs font-semibold">
+                                    View Appointments
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- ==================== TAB 5: PROFILE & ARTIST DASHBOARD ==================== -->
+                <section id="tab-profile" class="tab-view hidden px-5 pt-4 pb-8 space-y-5">
+                    
+                    <!-- Mode Switcher Banner (Client View vs Artist Mode) -->
+                    <div class="bg-espresso text-alabaster p-4 rounded-3xl shadow-soft flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-rosegold/20 border border-rosegold/40 flex items-center justify-center text-rosegold font-serif text-xl font-bold">
+                                AV
+                            </div>
+                            <div>
+                                <h2 id="profile-header-title" class="font-serif text-xl font-bold leading-tight">Client Portal</h2>
+                                <p id="profile-header-sub" class="text-[11px] text-champagne/75">Manage appointments & beauty profile</p>
+                            </div>
+                        </div>
+
+                        <!-- Artist Mode Toggle Pill -->
+                        <button onclick="toggleArtistMode()" id="artist-mode-btn" class="m3-btn px-3 py-2 rounded-2xl bg-champagne/15 hover:bg-champagne/25 border border-champagne/25 flex items-center gap-2 transition-all">
+                            <span id="artist-mode-dot" class="w-2 h-2 rounded-full bg-champagne/50"></span>
+                            <span id="artist-mode-label" class="text-[11px] font-bold tracking-wide text-champagne">Artist Mode</span>
+                        </button>
+                    </div>
+
+                    <!-- CLIENT VIEW: Upcoming Appointments & Beauty Passport -->
+                    <div id="client-profile-view" class="space-y-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-serif text-2xl font-bold text-espresso">Upcoming Appointments</h3>
+                                <span id="client-appt-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-champagne text-rosegoldDark">1</span>
+                            </div>
+                            <div id="client-appointments-list" class="space-y-3">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Saved Skin & Shade Passport -->
+                        <div class="bg-white p-4 rounded-3xl border border-champagneDark/70 shadow-card space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-serif text-xl font-bold text-espresso">Your Beauty Passport</h4>
+                                <i data-lucide="sparkles" class="w-4 h-4 text-rosegoldDark"></i>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <div class="p-3 rounded-2xl bg-alabaster border border-champagneDark/60">
+                                    <span class="text-[10px] uppercase tracking-wider text-mutedTaupe block">Undertone</span>
+                                    <span class="font-bold text-espresso">Warm Golden Olive</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-alabaster border border-champagneDark/60">
+                                    <span class="text-[10px] uppercase tracking-wider text-mutedTaupe block">Signature Foundation</span>
+                                    <span class="font-bold text-espresso">Armani Luminous 6.5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ARTIST DASHBOARD VIEW (Toggled via Artist Mode) -->
+                    <div id="artist-dashboard-view" class="hidden space-y-5">
+                        
+                        <!-- Quick Artist KPIs -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="bg-white p-3 rounded-2xl border border-champagneDark/70 text-center shadow-card">
+                                <span class="text-[10px] uppercase tracking-wider text-mutedTaupe block">Requests</span>
+                                <span id="artist-stat-count" class="font-serif text-2xl font-bold text-espresso">3</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-champagneDark/70 text-center shadow-card">
+                                <span class="text-[10px] uppercase tracking-wider text-mutedTaupe block">Est. Revenue</span>
+                                <span id="artist-stat-rev" class="font-serif text-2xl font-bold text-rosegoldDark">$1,420</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-champagneDark/70 text-center shadow-card">
+                                <span class="text-[10px] uppercase tracking-wider text-mutedTaupe block">Status</span>
+                                <span id="artist-avail-badge" class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Accepting</span>
+                            </div>
+                        </div>
+
+                        <!-- Studio Availability Controls -->
+                        <div class="bg-white p-4 rounded-3xl border border-champagneDark/70 shadow-card space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-serif text-lg font-bold text-espresso">Booking Availability</h4>
+                                    <p class="text-[11px] text-mutedTaupe">Toggle instant slot visibility for clients</p>
+                                </div>
+                                <button id="avail-toggle-switch" onclick="toggleArtistAvailability()" class="w-12 h-7 rounded-full bg-emerald-600 p-1 transition-colors flex items-center justify-end">
+                                    <span class="w-5 h-5 rounded-full bg-white shadow-sm block"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Incoming Booking Requests Feed -->
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-2xl font-bold text-espresso">Incoming Booking Requests</h3>
+                            <div id="artist-requests-list" class="space-y-3">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+
+            <!-- Android Material 3 Bottom Navigation Bar -->
+            <nav class="sticky bottom-0 z-30 bg-alabaster/95 backdrop-blur-lg border-t border-champagneDark/70 px-2 pt-2 pb-3 sm:pb-4 shadow-nav">
+                <div class="grid grid-cols-5 items-center">
+                    
+                    <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 group">
+                        <div class="nav-pill w-14 h-8 rounded-full bg-champagne flex items-center justify-center text-espresso">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[11px] font-bold text-espresso">Home</span>
+                    </button>
+
+                    <button onclick="switchTab('portfolio')" data-nav="portfolio" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 group">
+                        <div class="nav-pill w-14 h-8 rounded-full bg-transparent flex items-center justify-center text-mutedTaupe group-hover:bg-champagne/50">
+                            <i data-lucide="images" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-mutedTaupe">Portfolio</span>
+                    </button>
+
+                    <button onclick="switchTab('services')" data-nav="services" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 group">
+                        <div class="nav-pill w-14 h-8 rounded-full bg-transparent flex items-center justify-center text-mutedTaupe group-hover:bg-champagne/50">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-mutedTaupe">Services</span>
+                    </button>
+
+                    <button onclick="switchTab('book')" data-nav="book" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 group">
+                        <div class="nav-pill w-14 h-8 rounded-full bg-transparent flex items-center justify-center text-mutedTaupe group-hover:bg-champagne/50">
+                            <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-mutedTaupe">Book</span>
+                    </button>
+
+                    <button onclick="switchTab('profile')" data-nav="profile" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 group">
+                        <div class="nav-pill w-14 h-8 rounded-full bg-transparent flex items-center justify-center text-mutedTaupe group-hover:bg-champagne/50">
+                            <i data-lucide="user-round" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-mutedTaupe">Studio</span>
+                    </button>
+
+                </div>
+            </nav>
+
+            <!-- ==================== LOOK DETAIL MODAL (Bottom Sheet Style) ==================== -->
+            <div id="look-modal" class="hidden absolute inset-0 z-50 bg-espresso/60 backdrop-blur-xs flex items-end justify-center">
+                <div class="bg-alabaster w-full max-h-[88%] rounded-t-[32px] overflow-y-auto no-scrollbar shadow-2xl border-t border-champagneDark animate-[fadeSlideUp_0.25s_ease-out]">
+                    <!-- Modal Drag Handle -->
+                    <div class="sticky top-0 z-10 bg-alabaster/90 backdrop-blur-md pt-3 pb-2 px-5 flex items-center justify-between border-b border-champagneDark/40">
+                        <div class="w-10 h-1 rounded-full bg-champagneDark mx-auto"></div>
+                        <button onclick="closeLookModal()" class="p-1.5 rounded-full bg-champagne text-espresso hover:bg-champagneDark">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div id="look-modal-content" class="p-5 space-y-4">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+            <div id="toast-box" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-espresso text-alabaster px-4 py-2.5 rounded-2xl shadow-xl border border-rosegold/40 flex items-center gap-2 text-xs font-semibold whitespace-nowrap">
+                <i data-lucide="check-circle" class="w-4 h-4 text-rosegold"></i>
+                <span id="toast-msg">Added to booking</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ==================== APPLICATION DATA ====================
+        const LOOKS_DATA = [
+            {
+                id: 'look-1',
+                title: 'Bridal Glow',
+                category: 'Bridal',
+                duration: '2.5 Hours',
+                serviceId: 'srv-bridal-royal',
+                image: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=85',
+                skinPrep: 'Cryo-globe lymphatic massage, Augustinus Bader Rich Cream & Guerlain Abeille Royale Youth Watery Oil.',
+                products: [
+                    { label: 'Foundation', value: 'Giorgio Armani Luminous Silk #6.5' },
+                    { label: 'Highlighter', value: 'Charlotte Tilbury Hollywood Flawless Filter #4' },
+                    { label: 'Lipstick', value: 'Pat McGrath MatteTrance "Divine Rose" + Dior Lip Oil' },
+                    { label: 'Blush', value: 'Rare Beauty Soft Pinch Liquid Blush in "Worth"' }
+                ]
+            },
+            {
+                id: 'look-2',
+                title: 'Editorial Glam',
+                category: 'Editorial',
+                duration: '90 Mins',
+                serviceId: 'srv-editorial',
+                image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=85',
+                skinPrep: 'Tatcha Dewy Skin Mist, hydrating hyaluronic hydrogel eye patches & Danessa Myricks Yummy Skin Balm.',
+                products: [
+                    { label: 'Foundation', value: 'NARS Light Reflecting Foundation "Barcelona"' },
+                    { label: 'Eyes', value: 'Pat McGrath Mothership V Bronze Seduction Foil' },
+                    { label: 'Highlighter', value: 'Dior Backstage Glow Face Palette #001 Universal' },
+                    { label: 'Lipstick', value: 'YSL Rouge Pur Couture "Nu Muse" + Clear Vinyl Gloss' }
+                ]
+            },
+            {
+                id: 'look-3',
+                title: 'Soft Natural',
+                category: 'Engagement',
+                duration: '75 Mins',
+                serviceId: 'srv-engagement',
+                image: 'https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=700&q=85',
+                skinPrep: 'Bioderma Sensibio cleanse, Embryolisse Lait-Crème Concentré & Laneige Lip Sleeping Mask.',
+                products: [
+                    { label: 'Foundation', value: 'Chanel Les Beiges Water-Fresh Complexion Touch' },
+                    { label: 'Highlighter', value: 'Westman Atelier Lit Up Highlight Stick "Nectar"' },
+                    { label: 'Lipstick', value: 'Charlotte Tilbury K.I.S.S.I.N.G "Pillow Talk Fair"' },
+                    { label: 'Brows', value: 'Refy Brow Sculpt Clear Laminating Gel' }
+                ]
+            },
+            {
+                id: 'look-4',
+                title: 'Red Carpet',
+                category: 'Party/Glam',
+                duration: '90 Mins',
+                serviceId: 'srv-red-carpet',
+                image: 'https://images.unsplash.com/photo-1503236823255-94609f598e71?auto=format&fit=crop&w=700&q=85',
+                skinPrep: 'SK-II Facial Treatment Mask, Charlotte Tilbury Magic Cream & Hourglass Veil Mineral Primer.',
+                products: [
+                    { label: 'Foundation', value: 'Estée Lauder Double Wear + Armani Glow Enhancer' },
+                    { label: 'Highlighter', value: 'Hourglass Ambient Lighting Palette Volume II' },
+                    { label: 'Lipstick', value: 'MAC Retro Matte "Ruby Woo" lined with "Chestnut"' },
+                    { label: 'Lashes', value: 'Ardell Demi Wispies Individual Silk Clusters' }
+                ]
+            },
+            {
+                id: 'look-5',
+                title: 'Velvet Reception',
+                category: 'Bridal',
+                duration: '2 Hours',
+                serviceId: 'srv-bridal-reception',
+                image: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=85',
+                skinPrep: 'La Mer The Renewal Oil, Cooling Jade Roller & Milk Hydro Grip Primer.',
+                products: [
+                    { label: 'Foundation', value: 'Dior Forever Skin Glow 24H Wear #3N' },
+                    { label: 'Eyes', value: 'Tom Ford Eye Color Quad "Honeymoon" Smoked Wing' },
+                    { label: 'Highlighter', value: 'Fenty Beauty Diamond Bomb "How Many Carats?!"' },
+                    { label: 'Lipstick', value: 'Huda Beauty Power Bullet "Interview"' }
+                ]
+            },
+            {
+                id: 'look-6',
+                title: 'Golden Hour Muse',
+                category: 'Engagement',
+                duration: '75 Mins',
+                serviceId: 'srv-engagement',
+                image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=700&q=85',
+                skinPrep: 'Summer Fridays Jet Lag Mask & Supergoop Glowscreen SPF 40.',
+                products: [
+                    { label: 'Foundation', value: 'Haus Labs Triclone Skin Tech #210 Medium Neutral' },
+                    { label: 'Bronzer', value: 'Chanel Les Beiges Healthy Glow Bronzing Cream' },
+                    { label: 'Highlighter', value: 'Rare Beauty Positive Light Silky Touch "Exhilarate"' },
+                    { label: 'Lipstick', value: 'Summer Fridays Lip Butter Balm "Brown Sugar"' }
+                ]
+            }
+        ];
+
+        const SERVICES_DATA = [
+            {
+                id: 'srv-bridal-royal',
+                category: 'Bridal Packages',
+                name: 'The Royal Bridal Couture Suite',
+                price: 650,
+                duration: '3 Hours',
+                popular: true,
+                description: 'Complete bridal ceremony transformation with luxury facial prep, HD luminous makeup, couture hairstyling, veil/dupatta draping & custom touch-up kit.'
+            },
+            {
+                id: 'srv-bridal-reception',
+                category: 'Bridal Packages',
+                name: 'Reception & Sangeet Glam',
+                price: 420,
+                duration: '2 Hours',
+                popular: false,
+                description: 'Evening red-carpet bridal glam with waterproof airbrush finish, custom mink/silk lashes, and sculpted waves or bun styling.'
+            },
+            {
+                id: 'srv-red-carpet',
+                category: 'Party & Event Makeup',
+                name: 'Red Carpet & Gala Full Glam',
+                price: 220,
+                duration: '90 Mins',
+                popular: true,
+                description: 'Camera-ready luminous skin, sculpted contour, custom eye artistry, and individual silk lash application.'
+            },
+            {
+                id: 'srv-engagement',
+                category: 'Party & Event Makeup',
+                name: 'Engagement / Soft Luminous Glam',
+                price: 195,
+                duration: '75 Mins',
+                popular: false,
+                description: 'Effortless glass-skin radiance tailored for daytime outdoor photography and intimate celebrations.'
+            },
+            {
+                id: 'srv-editorial',
+                category: 'Party & Event Makeup',
+                name: 'Editorial & Campaign Shoot',
+                price: 280,
+                duration: '2 Hours',
+                popular: false,
+                description: 'High-fashion skin textures, glossy lids, or avant-garde artistry designed for studio lighting.'
+            },
+            {
+                id: 'srv-hair-drape',
+                category: 'Hair Styling & Draping',
+                name: 'Hollywood Waves & Saree/Dupatta Draping',
+                price: 150,
+                duration: '60 Mins',
+                popular: false,
+                description: 'Long-hold humidity-resistant hairstyling paired with precision couture garment pinning and pleating.'
+            },
+            {
+                id: 'srv-trial',
+                category: 'Trial Sessions',
+                name: 'Bridal Preview & Skin Consultation',
+                price: 180,
+                duration: '2 Hours',
+                popular: false,
+                description: 'In-studio collaborative look design testing two eye/lip variations, undertone matching, and pre-wedding skincare roadmap.'
+            }
+        ];
+
+        const FAQ_DATA = [
+            {
+                q: 'How far in advance should I book my bridal date?',
+                a: 'Bridal dates typically book 6 to 12 months in advance. For party, engagement, and editorial appointments, 2 to 4 weeks notice is recommended.'
+            },
+            {
+                q: 'Which luxury brands are in your professional kit?',
+                a: 'Our sanitized kit features Dior Backstage, Giorgio Armani, Chanel, Pat McGrath Labs, Charlotte Tilbury, NARS, Hourglass, and Tom Ford.'
+            },
+            {
+                q: 'Do you travel on-location for weddings and events?',
+                a: 'Yes! Aria and her assistant team travel to hotels, private residences, and destination venues with professional studio ring lighting.'
+            }
+        ];
+
+        // ==================== APPLICATION STATE ====================
+        let state = {
+            activeTab: 'home',
+            selectedServices: ['srv-bridal-royal'], // Default pre-selected item for smooth UX
+            selectedTime: '09:30 AM',
+            locationType: 'studio', // 'studio' | 'venue'
+            artistMode: false,
+            artistAvailable: true,
+            appointments: [
+                {
+                    id: 'AG-7914',
+                    clientName: 'Elena Rostova',
+                    phone: '+1 (310) 555-0194',
+                    date: '2026-12-19',
+                    time: '09:30 AM',
+                    location: 'On-Location (The Beverly Hills Hotel)',
+                    services: ['The Royal Bridal Couture Suite'],
+                    skinType: 'Dry / Dehydrated',
+                    notes: 'Ivory silk lehenga, prefer warm rose gold shimmer.',
+                    total: 725,
+                    status: 'Pending Review'
+                },
+                {
+                    id: 'AG-8102',
+                    clientName: 'Priya Nair',
+                    phone: '+1 (424) 555-0148',
+                    date: '2026-12-22',
+                    time: '04:00 PM',
+                    location: 'Atelier Studio',
+                    services: ['Red Carpet & Gala Full Glam'],
+                    skinType: 'Combination Skin',
+                    notes: 'Holiday gala evening event.',
+                    total: 220,
+                    status: 'Confirmed'
+                }
+            ]
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set default booking date to 7 days from now
+            const futureDate = new Date();
+            futureDate.setDate(futureDate.getDate() + 7);
+            document.getElementById('book-date').value = futureDate.toISOString().split('T')[0];
+
+            renderFeaturedCarousel();
+            renderFAQs();
+            renderPortfolioGrid('All');
+            renderServicesList('All');
+            updateBookingSummary();
+            renderAppointments();
+            initBeforeAfterSlider();
+            initFilterListeners();
+            lucide.createIcons();
+        });
+
+        // ==================== NAVIGATION & TABS ====================
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+
+            // Hide all tab sections
+            document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+            
+            // Show active section
+            const activeSec = document.getElementById(`tab-${tabName}`);
+            if (activeSec) {
+                activeSec.classList.remove('hidden');
+            }
+
+            // Update Android Material 3 Bottom Nav pills
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isTarget = btn.dataset.nav === tabName;
+                const pill = btn.querySelector('.nav-pill');
+                const label = btn.querySelector('span');
+
+                if (isTarget) {
+                    pill.classList.remove('bg-transparent', 'text-mutedTaupe');
+                    pill.classList.add('bg-champagne', 'text-espresso');
+                    label.classList.remove('font-medium', 'text-mutedTaupe');
+                    label.classList.add('font-bold', 'text-espresso');
+                } else {
+                    pill.classList.add('bg-transparent', 'text-mutedTaupe');
+                    pill.classList.remove('bg-champagne', 'text-espresso');
+                    label.classList.add('font-medium', 'text-mutedTaupe');
+                    label.classList.remove('font-bold', 'text-espresso');
+                }
+            });
+
+            // Scroll viewport smoothly to top
+            document.getElementById('main-scroll').scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tabName === 'book') {
+                updateBookingSummary();
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== HOME CAROUSEL & FAQS ====================
+        function renderFeaturedCarousel() {
+            const container = document.getElementById('featured-carousel');
+            const featured = LOOKS_DATA.slice(0, 4);
+
+            container.innerHTML = featured.map(look => `
+                <div onclick="openLookModal('${look.id}')" class="m3-btn min-w-[165px] bg-white rounded-2xl overflow-hidden border border-champagneDark/60 shadow-card cursor-pointer group">
+                    <div class="relative h-44 overflow-hidden bg-champagne">
+                        <img src="${look.image}" 
+                             onerror="this.src='https://placehold.co/400x500/E6D6C3/231D1A?text=${encodeURIComponent(look.title)}'"
+                             alt="${look.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-espresso/75 backdrop-blur-xs text-alabaster text-[10px] font-semibold">
+                            ${look.category}
+                        </span>
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-serif text-lg font-bold text-espresso leading-tight">${look.title}</h4>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="text-[11px] text-mutedTaupe">${look.duration}</span>
+                            <span class="text-[11px] font-semibold text-rosegoldDark">Details →</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFAQs() {
+            const container = document.getElementById('faq-list');
+            container.innerHTML = FAQ_DATA.map((item, idx) => `
+                <div class="bg-white rounded-2xl border border-champagneDark/70 overflow-hidden shadow-card">
+                    <button onclick="toggleFaq(${idx})" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold text-espresso">${item.q}</span>
+                        <i data-lucide="chevron-down" id="faq-icon-${idx}" class="w-4 h-4 text-rosegoldDark shrink-0 transition-transform"></i>
+                    </button>
+                    <div id="faq-body-${idx}" class="hidden px-4 pb-3.5 text-xs text-espressoLight leading-relaxed border-t border-champagne/60 pt-2.5">
+                        ${item.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFaq(idx) {
+            const body = document.getElementById(`faq-body-${idx}`);
+            const icon = document.getElementById(`faq-icon-${idx}`);
+            body.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // ==================== PORTFOLIO & LOOK MODAL ====================
+        function initFilterListeners() {
+            // Portfolio filter chips
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-chip').forEach(b => {
+                        b.classList.remove('active', 'bg-espresso', 'text-alabaster');
+                        b.classList.add('bg-champagne', 'text-espresso');
+                    });
+                    btn.classList.add('active', 'bg-espresso', 'text-alabaster');
+                    btn.classList.remove('bg-champagne', 'text-espresso');
+                    renderPortfolioGrid(btn.dataset.cat);
+                });
+            });
+
+            // Services category filter buttons
+            document.querySelectorAll('.scat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.scat-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-rosegoldDark', 'text-white');
+                        b.classList.add('bg-champagne', 'text-espresso');
+                    });
+                    btn.classList.add('active', 'bg-rosegoldDark', 'text-white');
+                    btn.classList.remove('bg-champagne', 'text-espresso');
+                    renderServicesList(btn.dataset.scat);
+                });
+            });
+
+            // Booking time slot buttons
+            document.querySelectorAll('.time-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.time-btn').forEach(b => {
+                        b.classList.remove('active', 'border-espresso', 'bg-espresso', 'text-alabaster');
+                        b.classList.add('border-champagneDark', 'bg-alabaster', 'text-espresso');
+                    });
+                    btn.classList.add('active', 'border-espresso', 'bg-espresso', 'text-alabaster');
+                    btn.classList.remove('border-champagneDark', 'bg-alabaster', 'text-espresso');
+                    state.selectedTime = btn.dataset.time;
+                });
+            });
+        }
+
+        function renderPortfolioGrid(category) {
+            const grid = document.getElementById('portfolio-grid');
+            const filtered = category === 'All' 
+                ? LOOKS_DATA 
+                : LOOKS_DATA.filter(l => l.category === category);
+
+            grid.innerHTML = filtered.map(look => `
+                <div onclick="openLookModal('${look.id}')" class="m3-btn bg-white rounded-2xl overflow-hidden border border-champagneDark/60 shadow-card cursor-pointer group">
+                    <div class="relative h-48 overflow-hidden bg-champagne">
+                        <img src="${look.image}" 
+                             onerror="this.src='https://placehold.co/400x500/E6D6C3/231D1A?text=${encodeURIComponent(look.title)}'"
+                             alt="${look.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-espresso/75 backdrop-blur-xs text-alabaster text-[9px] font-bold uppercase tracking-wider">
+                            ${look.category}
+                        </span>
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-serif text-base font-bold text-espresso leading-snug">${look.title}</h4>
+                        <p class="text-[11px] text-mutedTaupe mt-0.5 flex items-center justify-between">
+                            <span>${look.duration}</span>
+                            <span class="text-rosegoldDark font-semibold">Inspect</span>
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openLookModal(lookId) {
+            const look = LOOKS_DATA.find(l => l.id === lookId);
+            if (!look) return;
+
+            const service = SERVICES_DATA.find(s => s.id === look.serviceId);
+            const content = document.getElementById('look-modal-content');
+
+            content.innerHTML = `
+                <div class="relative h-60 rounded-2xl overflow-hidden bg-champagne">
+                    <img src="${look.image}" 
+                         onerror="this.src='https://placehold.co/600x500/E6D6C3/231D1A?text=${encodeURIComponent(look.title)}'"
+                         alt="${look.title}" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between text-alabaster">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-rosegold font-bold">${look.category} Look</span>
+                            <h3 class="font-serif text-2xl font-bold leading-tight">${look.title}</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-alabaster/20 backdrop-blur-md text-xs font-semibold">
+                            ${look.duration}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Skin Prep Notes -->
+                <div class="bg-champagne/60 p-3.5 rounded-2xl border border-rosegold/20 space-y-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-rosegoldDark flex items-center gap-1">
+                        <i data-lucide="droplets" class="w-3.5 h-3.5"></i> Skin Prep & Base Ritual
+                    </span>
+                    <p class="text-xs text-espressoLight leading-relaxed">${look.skinPrep}</p>
+                </div>
+
+                <!-- Luxury Products Used -->
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-espresso">Couture Products Used</h4>
+                    <div class="space-y-2">
+                        ${look.products.map(p => `
+                            <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-champagneDark/60 text-xs">
+                                <span class="text-mutedTaupe font-medium">${p.label}</span>
+                                <span class="font-semibold text-espresso text-right">${p.value}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Book This Look Action -->
+                <div class="pt-2">
+                    <button onclick="bookThisLook('${look.serviceId}')" class="m3-btn w-full bg-espresso hover:bg-espressoLight text-alabaster font-semibold text-sm py-3.5 px-5 rounded-2xl shadow-lg flex items-center justify-between">
+                        <span>Book This Look</span>
+                        <span class="text-xs bg-rosegold px-2.5 py-1 rounded-lg text-white font-bold">
+                            ${service ? '$' + service.price : 'Select'} →
+                        </span>
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('look-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeLookModal() {
+            document.getElementById('look-modal').classList.add('hidden');
+        }
+
+        function bookThisLook(serviceId) {
+            closeLookModal();
+            if (!state.selectedServices.includes(serviceId)) {
+                state.selectedServices.push(serviceId);
+            }
+            renderServicesList('All');
+            updateBookingSummary();
+            showToast('Look service pre-selected for booking');
+            switchTab('book');
+        }
+
+        // ==================== INTERACTIVE BEFORE/AFTER SLIDER ====================
+        function initBeforeAfterSlider() {
+            const slider = document.getElementById('ba-slider');
+            const beforeLayer = document.getElementById('ba-before-layer');
+            const beforeImg = document.getElementById('ba-before-img');
+            const handle = document.getElementById('ba-handle');
+            if (!slider) return;
+
+            let isDragging = false;
+
+            const syncImageWidth = () => {
+                beforeImg.style.width = slider.offsetWidth + 'px';
+            };
+            syncImageWidth();
+            window.addEventListener('resize', syncImageWidth);
+
+            const updatePosition = (clientX) => {
+                const rect = slider.getBoundingClientRect();
+                let x = clientX - rect.left;
+                x = Math.max(10, Math.min(x, rect.width - 10));
+                const percent = (x / rect.width) * 100;
+                beforeLayer.style.width = percent + '%';
+                handle.style.left = percent + '%';
+            };
+
+            slider.addEventListener('mousedown', (e) => { isDragging = true; updatePosition(e.clientX); });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => { if (isDragging) updatePosition(e.clientX); });
+
+            slider.addEventListener('touchstart', (e) => { isDragging = true; updatePosition(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            slider.addEventListener('touchmove', (e) => { if (isDragging) updatePosition(e.touches[0].clientX); }, { passive: true });
+        }
+
+        // ==================== SERVICES MENU & CART LOGIC ====================
+        function renderServicesList(category) {
+            const list = document.getElementById('services-list');
+            const filtered = category === 'All' 
+                ? SERVICES_DATA 
+                : SERVICES_DATA.filter(s => s.category === category);
+
+            list.innerHTML = filtered.map(srv => {
+                const isSelected = state.selectedServices.includes(srv.id);
+                return `
+                    <div class="bg-white p-4 rounded-3xl border ${isSelected ? 'border-rosegoldDark ring-1 ring-rosegoldDark/30' : 'border-champagneDark/70'} shadow-card space-y-2.5 transition-all">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-rosegoldDark">${srv.category}</span>
+                                    ${srv.popular ? '<span class="px-2 py-0.5 rounded-full bg-champagne text-espresso text-[9px] font-bold">Most Requested</span>' : ''}
+                                </div>
+                                <h3 class="font-serif text-xl font-bold text-espresso leading-snug mt-0.5">${srv.name}</h3>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="font-serif text-xl font-bold text-espresso block">$${srv.price}</span>
+                                <span class="text-[10px] text-mutedTaupe">${srv.duration}</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-espressoLight leading-relaxed">${srv.description}</p>
+
+                        <div class="pt-1 flex items-center justify-between">
+                            <span class="text-[11px] text-mutedTaupe flex items-center gap-1">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-rosegoldDark"></i> Luxury Lashes & Prep Included
+                            </span>
+                            <button onclick="toggleServiceSelection('${srv.id}')" class="m3-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${isSelected ? 'bg-espresso text-alabaster' : 'bg-champagne text-espresso hover:bg-champagneDark'}">
+                                <i data-lucide="${isSelected ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+                                <span>${isSelected ? 'Added' : 'Add to Booking'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateServiceStickyBar();
+            lucide.createIcons();
+        }
+
+        function toggleServiceSelection(serviceId) {
+            const idx = state.selectedServices.indexOf(serviceId);
+            if (idx > -1) {
+                state.selectedServices.splice(idx, 1);
+                showToast('Removed from booking');
+            } else {
+                state.selectedServices.push(serviceId);
+                showToast('Added to booking');
+            }
+            const activeCatBtn = document.querySelector('.scat-btn.active');
+            renderServicesList(activeCatBtn ? activeCatBtn.dataset.scat : 'All');
+            updateBookingSummary();
+        }
+
+        function quickSelectService(serviceId) {
+            if (!state.selectedServices.includes(serviceId)) {
+                state.selectedServices.push(serviceId);
+            }
+            renderServicesList('All');
+            updateBookingSummary();
+            switchTab('book');
+        }
+
+        function startConsultationBooking() {
+            quickSelectService('srv-trial');
+        }
+
+        function updateServiceStickyBar() {
+            const bar = document.getElementById('services-sticky-cta');
+            const badge = document.getElementById('cart-badge');
+            const count = state.selectedServices.length;
+
+            if (count > 0) {
+                const total = state.selectedServices.reduce((sum, id) => {
+                    const s = SERVICES_DATA.find(x => x.id === id);
+                    return sum + (s ? s.price : 0);
+                }, 0);
+                document.getElementById('sel-count').textContent = count;
+                document.getElementById('sel-total').textContent = total;
+                bar.classList.remove('hidden');
+
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+            } else {
+                bar.classList.add('hidden');
+                badge.classList.add('hidden');
+            }
+        }
+
+        // ==================== BOOKING FLOW & CONFIRMATION ====================
+        function setLocationType(type) {
+            state.locationType = type;
+            const studioBtn = document.getElementById('loc-studio');
+            const venueBtn = document.getElementById('loc-venue');
+            const addressBox = document.getElementById('venue-address-box');
+
+            if (type === 'studio') {
+                studioBtn.classList.add('border-2', 'border-espresso', 'bg-champagne/40');
+                studioBtn.classList.remove('border', 'border-champagneDark', 'bg-alabaster');
+                venueBtn.classList.remove('border-2', 'border-espresso', 'bg-champagne/40');
+                venueBtn.classList.add('border', 'border-champagneDark', 'bg-alabaster');
+                addressBox.classList.add('hidden');
+            } else {
+                venueBtn.classList.add('border-2', 'border-espresso', 'bg-champagne/40');
+                venueBtn.classList.remove('border', 'border-champagneDark', 'bg-alabaster');
+                studioBtn.classList.remove('border-2', 'border-espresso', 'bg-champagne/40');
+                studioBtn.classList.add('border', 'border-champagneDark', 'bg-alabaster');
+                addressBox.classList.remove('hidden');
+            }
+            updateBookingSummary();
+        }
+
+        function updateBookingSummary() {
+            const listEl = document.getElementById('booking-selected-services');
+            let subtotal = 0;
+
+            if (state.selectedServices.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-3 rounded-xl bg-alabaster border border-dashed border-champagneDark text-center">
+                        <p class="text-xs text-mutedTaupe">No services selected yet.</p>
+                        <button onclick="switchTab('services')" class="text-xs font-bold text-rosegoldDark mt-1 underline">Browse Services Menu</button>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = state.selectedServices.map(id => {
+                    const srv = SERVICES_DATA.find(s => s.id === id);
+                    if (!srv) return '';
+                    subtotal += srv.price;
+                    return `
+                        <div class="flex items-center justify-between bg-alabaster px-3 py-2.5 rounded-xl border border-champagneDark/60">
+                            <div>
+                                <p class="text-xs font-bold text-espresso">${srv.name}</p>
+                                <span class="text-[10px] text-mutedTaupe">${srv.duration}</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-bold text-espresso">$${srv.price}</span>
+                                <button onclick="toggleServiceSelection('${srv.id}')" class="text-mutedTaupe hover:text-red-600 p-1">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const travelFee = state.locationType === 'venue' && state.selectedServices.length > 0 ? 75 : 0;
+            const total = subtotal + travelFee;
+
+            document.getElementById('summary-subtotal').textContent = `$${subtotal}`;
+            document.getElementById('summary-travel').textContent = travelFee > 0 ? `+$${travelFee}` : '$0';
+            document.getElementById('summary-total').textContent = `$${total}`;
+            updateServiceStickyBar();
+            lucide.createIcons();
+        }
+
+        function confirmBooking() {
+            if (state.selectedServices.length === 0) {
+                showToast('Please select at least one service');
+                switchTab('services');
+                return;
+            }
+
+            const name = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const date = document.getElementById('book-date').value;
+            const skin = document.getElementById('book-skin').value;
+            const notes = document.getElementById('book-notes').value.trim();
+            const address = document.getElementById('book-address').value.trim();
+
+            if (!name || !phone || !date) {
+                showToast('Please enter your name, phone & date');
+                return;
+            }
+
+            const serviceNames = state.selectedServices.map(id => {
+                const s = SERVICES_DATA.find(x => x.id === id);
+                return s ? s.name : '';
+            }).filter(Boolean);
+
+            const subtotal = state.selectedServices.reduce((sum, id) => {
+                const s = SERVICES_DATA.find(x => x.id === id);
+                return sum + (s ? s.price : 0);
+            }, 0);
+            const travelFee = state.locationType === 'venue' ? 75 : 0;
+            const total = subtotal + travelFee;
+            const refId = 'AG-' + Math.floor(1000 + Math.random() * 9000);
+            const locationText = state.locationType === 'studio' 
+                ? 'Atelier Studio (Beverly Hills)' 
+                : `On-Location (${address || 'Client Venue'})`;
+
+            const newAppt = {
+                id: refId,
+                clientName: name,
+                phone: phone,
+                date: date,
+                time: state.selectedTime,
+                location: locationText,
+                services: serviceNames,
+                skinType: skin,
+                notes: notes || 'Standard luxury skin prep',
+                total: total,
+                status: 'Confirmed'
+            };
+
+            state.appointments.unshift(newAppt);
+            renderAppointments();
+
+            // Populate Confirmation Screen
+            document.getElementById('conf-ref-id').textContent = `#${refId}`;
+            document.getElementById('conf-client').textContent = name;
+            document.getElementById('conf-datetime').textContent = `${date} • ${state.selectedTime}`;
+            document.getElementById('conf-location').textContent = locationText;
+            document.getElementById('conf-total').textContent = `$${total}`;
+
+            document.getElementById('booking-form-container').classList.add('hidden');
+            document.getElementById('booking-confirmation-view').classList.remove('hidden');
+            document.getElementById('main-scroll').scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function resetBookingForm() {
+            document.getElementById('booking-confirmation-view').classList.add('hidden');
+            document.getElementById('booking-form-container').classList.remove('hidden');
+        }
+
+        // ==================== PROFILE & ARTIST DASHBOARD ====================
+        function toggleArtistMode() {
+            state.artistMode = !state.artistMode;
+            const clientView = document.getElementById('client-profile-view');
+            const artistView = document.getElementById('artist-dashboard-view');
+            const title = document.getElementById('profile-header-title');
+            const sub = document.getElementById('profile-header-sub');
+            const dot = document.getElementById('artist-mode-dot');
+            const btn = document.getElementById('artist-mode-btn');
+
+            if (state.artistMode) {
+                clientView.classList.add('hidden');
+                artistView.classList.remove('hidden');
+                title.textContent = 'Artist Studio Console';
+                sub.textContent = 'Aria Vance • Lead Artist Controls';
+                dot.classList.remove('bg-champagne/50');
+                dot.classList.add('bg-emerald-400');
+                btn.classList.add('bg-rosegold/30', 'border-rosegold');
+                showToast('Switched to Artist Dashboard');
+            } else {
+                artistView.classList.add('hidden');
+                clientView.classList.remove('hidden');
+                title.textContent = 'Client Portal';
+                sub.textContent = 'Manage appointments & beauty profile';
+                dot.classList.add('bg-champagne/50');
+                dot.classList.remove('bg-emerald-400');
+                btn.classList.remove('bg-rosegold/30', 'border-rosegold');
+                showToast('Switched to Client View');
+            }
+            renderAppointments();
+        }
+
+        function toggleArtistAvailability() {
+            state.artistAvailable = !state.artistAvailable;
+            const sw = document.getElementById('avail-toggle-switch');
+            const badge = document.getElementById('artist-avail-badge');
+
+            if (state.artistAvailable) {
+                sw.classList.remove('bg-mutedTaupe', 'justify-start');
+                sw.classList.add('bg-emerald-600', 'justify-end');
+                badge.textContent = 'Accepting';
+                badge.className = 'inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                showToast('Studio status: Accepting Bookings');
+            } else {
+                sw.classList.add('bg-mutedTaupe', 'justify-start');
+                sw.classList.remove('bg-emerald-600', 'justify-end');
+                badge.textContent = 'Waitlist Only';
+                badge.className = 'inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                showToast('Studio status: Waitlist Only');
+            }
+        }
+
+        function updateAppointmentStatus(id, newStatus) {
+            const appt = state.appointments.find(a => a.id === id);
+            if (appt) {
+                appt.status = newStatus;
+                renderAppointments();
+                showToast(`Booking #${id} marked ${newStatus}`);
+            }
+        }
+
+        function renderAppointments() {
+            const clientList = document.getElementById('client-appointments-list');
+            const artistList = document.getElementById('artist-requests-list');
+            document.getElementById('client-appt-count').textContent = state.appointments.length;
+
+            // Update Artist KPIs
+            document.getElementById('artist-stat-count').textContent = state.appointments.length;
+            const totalRev = state.appointments.reduce((sum, a) => sum + a.total, 0);
+            document.getElementById('artist-stat-rev').textContent = `$${totalRev.toLocaleString()}`;
+
+            // Render Client Appointments
+            clientList.innerHTML = state.appointments.map(appt => `
+                <div class="bg-white p-4 rounded-3xl border border-champagneDark/70 shadow-card space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] font-bold text-rosegoldDark bg-champagne px-2.5 py-0.5 rounded-lg">#${appt.id}</span>
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${appt.status === 'Confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">
+                            ${appt.status}
+                        </span>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-lg font-bold text-espresso">${appt.services.join(' + ')}</h4>
+                        <p class="text-xs text-espressoLight mt-0.5 flex items-center gap-1.5">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-rosegoldDark"></i>
+                            ${appt.date} at ${appt.time}
+                        </p>
+                        <p class="text-[11px] text-mutedTaupe mt-0.5 flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rosegoldDark"></i>
+                            ${appt.location}
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-champagneDark/50 flex justify-between items-center text-xs">
+                        <span class="text-mutedTaupe">Skin: ${appt.skinType}</span>
+                        <span class="font-serif text-base font-bold text-espresso">$${appt.total}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Artist Incoming Requests
+            artistList.innerHTML = state.appointments.map(appt => `
+                <div class="bg-white p-4 rounded-3xl border border-champagneDark/70 shadow-card space-y-3">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-serif text-lg font-bold text-espresso">${appt.clientName}</h4>
+                                <span class="font-mono text-[10px] text-mutedTaupe">#${appt.id}</span>
+                            </div>
+                            <p class="text-[11px] text-mutedTaupe">${appt.phone} • ${appt.skinType}</p>
+                        </div>
+                        <span class="font-serif text-lg font-bold text-rosegoldDark">$${appt.total}</span>
+                    </div>
+
+                    <div class="bg-alabaster p-3 rounded-2xl border border-champagneDark/50 space-y-1 text-xs">
+                        <p class="font-semibold text-espresso">${appt.services.join(', ')}</p>
+                        <p class="text-espressoLight">${appt.date} • ${appt.time}</p>
+                        <p class="text-mutedTaupe text-[11px]">${appt.location}</p>
+                        ${appt.notes ? `<p class="text-[11px] italic text-rosegoldDark pt-1">"${appt.notes}"</p>` : ''}
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <span class="text-[11px] font-bold ${appt.status === 'Confirmed' ? 'text-emerald-700' : 'text-amber-700'}">
+                            Status: ${appt.status}
+                        </span>
+                        <div class="flex gap-2">
+                            ${appt.status !== 'Confirmed' ? `
+                                <button onclick="updateAppointmentStatus('${appt.id}', 'Confirmed')" class="m3-btn px-3 py-1.5 rounded-xl bg-espresso text-alabaster text-[11px] font-semibold">
+                                    Accept
+                                </button>
+                            ` : `
+                                <button onclick="updateAppointmentStatus('${appt.id}', 'Pending Review')" class="m3-btn px-3 py-1.5 rounded-xl bg-champagne text-espresso text-[11px] font-semibold">
+                                    Hold
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==================== TOAST HELPER ====================
+        let toastTimeout;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-msg');
+            msg.textContent = message;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2400);
+        }
+    </script>
+</body>
+</html>
